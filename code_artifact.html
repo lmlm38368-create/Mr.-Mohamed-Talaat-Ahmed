@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة المناهج العمانية المتكاملة — أ. محمد طلعت أحمد</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            omanEmerald: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              600: '#1d4ed8',
+              700: '#1e40af',
+              800: '#1e3a8a',
+              900: '#0f294a',
+              950: '#071529',
+            },
+            omanGold: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              300: '#fcd34d',
+              400: '#fbbf24',
+              500: '#d97706',
+              600: '#b45309',
+            },
+            omanIvory: {
+              50: '#f8fafc',
+              100: '#f1f5f9',
+              200: '#e2e8f0',
+              300: '#cbd5e1',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+      background-color: #f4f7fb;
+      color: #0f172a;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background-color: #ffffff !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#f4f7fb] text-slate-900">
+
+  <!-- قالب البادج الرسمي المعتمد: يعرض الصورة الأصلية مباشرة ويعمل كزر للمالك فقط عبر علامة المحرر -->
+  <template id="officialBadgeTemplate">
+    <span class="badge-owner-wrapper relative inline-flex items-center bg-white rounded-xl p-1.5 border-2 border-omanGold-400/80 shadow-md shrink-0 select-none">
+      <img
+        src="WhatsApp Image 2026-05-12 at 9.14.59 AM (1).jpeg"
+        alt="Mohamed Talaat Ahmed Badge"
+        class="official-badge-img h-16 sm:h-20 w-auto object-contain rounded-lg contrast-125"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';"
+      />
+      <svg viewBox="0 0 240 240" class="official-badge-svg h-16 sm:h-20 w-16 sm:w-20 hidden" aria-label="Mohamed Talaat Ahmed Badge">
+        <rect width="240" height="240" fill="#ffffff" rx="14" />
+        <g fill="#0c63b8">
+          <path d="M52 118 H98 V78 H106 V126 H52 Z" />
+          <path d="M68 96 H102 V103 H68 Z" />
+          <rect x="116" y="34" width="8" height="128" />
+          <path d="M188 118 H142 V78 H134 V126 H188 Z" />
+          <path d="M172 96 H138 V103 H172 Z" />
+          <path d="M46 138 H108 V152 H56 L46 162 Z" />
+          <path d="M124 148 H194 V162 H124 Z" />
+          <path d="M158 134 H166 V148 H158 Z" />
+          <path d="M174 134 H182 V148 H174 Z" />
+          <circle cx="82" cy="131" r="4" />
+          <circle cx="94" cy="131" r="4" />
+        </g>
+        <text x="120" y="192" text-anchor="middle" fill="#0c63b8" font-family="Cairo, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2.2">
+          Mohamed Talaat Ahmed
+        </text>
+      </svg>
+      <button type="button" onclick="openOwnerBadgeEditor(event)" title="تحرير صورة البادج (للمالك فقط)" aria-label="تحرير صورة البادج"
+        class="badge-edit-trigger no-print absolute -bottom-1.5 -left-1.5 w-6 h-6 rounded-full bg-omanGold-500 hover:bg-omanGold-600 text-omanEmerald-950 border border-white shadow flex items-center justify-center cursor-pointer transition">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+        </svg>
+      </button>
+    </span>
+  </template>
+
+  <!-- إدخال ملف مخفي لتحرير صورة البادج للمالك فقط -->
+  <input id="ownerBadgeFileInput" type="file" accept="image/*" onchange="attachCustomBadgeImage(event)" class="hidden no-print" />
+
+  <!-- الهيدر الرئيسي للمنصة -->
+  <header class="bg-gradient-to-l from-[#0B1F3A] via-[#0F294A] to-[#1E3A8A] text-white border-b-4 border-omanGold-500 shadow-lg no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex items-center gap-3.5 flex-wrap">
+          <span class="badge-slot"></span>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-xl sm:text-2xl font-black text-white">
+                منصة المناهج العمانية المتكاملة (الصفوف 1 - 12)
+              </h1>
+              <span class="px-2.5 py-0.5 text-xs font-extrabold rounded-full bg-omanGold-500/25 text-omanGold-100 border border-omanGold-400/60">
+                وزارة التعليم • سلطنة عُمان
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-blue-100 mt-1">
+              إعداد وتطوير: <strong class="text-white">أ. محمد طلعت أحمد</strong>
+              <span class="mx-2 text-omanGold-400">|</span>
+              <span dir="ltr" class="font-bold text-omanGold-100">Mr. / Mohamed Talaat Ahmed</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 bg-[#071529]/80 px-3.5 py-2 rounded-xl border border-omanGold-400/50 text-xs">
+          <span class="w-2.5 h-2.5 rounded-full bg-teal-400 animate-pulse"></span>
+          <span class="font-bold">العام الدراسي:</span>
+          <span class="font-extrabold text-omanGold-400" id="globalAcademicYear">2026 / 2027م</span>
+          <button type="button" onclick="openShareSignMenuModal('all', 'التطبيق ككل')" title="المشاركة" aria-label="المشاركة"
+            class="w-8 h-8 rounded-xl bg-omanGold-500 hover:bg-omanGold-600 text-omanEmerald-950 flex items-center justify-center shadow cursor-pointer transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- المفاتيح الرئيسية للتنقل بين الأقسام -->
+      <nav aria-label="المفاتيح الرئيسية" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-2 pt-3 border-t border-omanGold-400/25 text-xs">
+        <button type="button" id="nav-books" onclick="switchSection('books')"
+          class="px-3 py-2.5 rounded-xl font-extrabold cursor-pointer transition">
+          الكتب وأدلة المعلمين
+        </button>
+        <button type="button" id="nav-prep" onclick="switchSection('prep')"
+          class="px-3 py-2.5 rounded-xl font-extrabold cursor-pointer transition">
+          التحضير (نور • 35 د)
+        </button>
+        <button type="button" id="nav-info" onclick="switchSection('info')"
+          class="px-3 py-2.5 rounded-xl font-extrabold cursor-pointer transition">
+          المعلومات والأرشيف
+        </button>
+        <button type="button" id="nav-tests" onclick="switchSection('tests')"
+          class="px-3 py-2.5 rounded-xl font-extrabold cursor-pointer transition">
+          الاختبارات
+        </button>
+        <button type="button" id="nav-virtual" onclick="switchSection('virtual')"
+          class="px-3 py-2.5 rounded-xl font-extrabold cursor-pointer transition">
+          الفصول الافتراضية
+        </button>
+        <button type="button" id="nav-inclusion" onclick="switchSection('inclusion')"
+          class="px-3 py-2.5 rounded-xl font-extrabold cursor-pointer transition">
+          أسرة الدمج السمعي
+        </button>
+        <button type="button" id="nav-share" onclick="switchSection('share')"
+          class="px-3 py-2.5 rounded-xl font-extrabold cursor-pointer transition">
+          المشاركة و QR
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-8">
+
+    <!-- 1. قسم الكتب الدراسية وأدلة المعلمين (الأيقونتان المباشرتان العاملتان فقط) -->
+    <section id="sec-books" class="space-y-6">
+      <div class="bg-white rounded-2xl border border-amber-300 shadow-sm p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-omanIvory-200 pb-4">
+          <div>
+            <h2 class="text-xl font-black text-omanEmerald-950">الكتب الدراسية وأدلة المعلمين</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              وصول مباشر إلى الكتب المدرسية وأدلة المعلم الرسمية المعتمدة.
+            </p>
+          </div>
+          <span class="badge-slot"></span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <a href="https://ict.moe.gov.om/book/" target="_blank" rel="noopener noreferrer"
+            class="group flex items-center justify-between gap-4 p-5 rounded-2xl bg-gradient-to-l from-amber-50 to-white border-2 border-amber-300 hover:border-omanGold-600 shadow-sm hover:shadow-md transition">
+            <div class="space-y-1">
+              <div class="text-base font-black text-omanEmerald-950 group-hover:text-amber-700">
+                الكتب الدراسية المدرسية
+              </div>
+              <div class="text-xs text-slate-600" dir="ltr">https://ict.moe.gov.om/book/</div>
+            </div>
+            <span class="w-11 h-11 rounded-xl bg-omanGold-500 text-omanEmerald-950 font-black flex items-center justify-center shrink-0">
+              ↗
+            </span>
+          </a>
+
+          <a href="https://ict.moe.gov.om/TeacherBook/" target="_blank" rel="noopener noreferrer"
+            class="group flex items-center justify-between gap-4 p-5 rounded-2xl bg-gradient-to-l from-blue-50 to-white border-2 border-blue-300 hover:border-omanEmerald-700 shadow-sm hover:shadow-md transition">
+            <div class="space-y-1">
+              <div class="text-base font-black text-omanEmerald-950 group-hover:text-omanEmerald-700">
+                أدلة المعلم الرسمية
+              </div>
+              <div class="text-xs text-slate-600" dir="ltr">https://ict.moe.gov.om/TeacherBook/</div>
+            </div>
+            <span class="w-11 h-11 rounded-xl bg-omanEmerald-800 text-white font-black flex items-center justify-center shrink-0">
+              ↗
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. قسم التحضير وفق بنود منصة نور (35 دقيقة) -->
+    <section id="sec-prep" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-emerald-300 shadow-sm p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-omanIvory-200 pb-4">
+          <div>
+            <h2 class="text-xl font-black text-omanEmerald-950">تحضير الحصة الدراسية وفق منصة نور (35 دقيقة)</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              توزيع زمن الحصة (35 دقيقة) على التمهيد والعرض والتقويم والغلق مع إمكانية الطباعة أو النسخ.
+            </p>
+          </div>
+          <span class="badge-slot"></span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div>
+            <label class="block font-extrabold text-slate-700 mb-1">الصف الدراسي</label>
+            <select id="prepGrade" onchange="updatePrepPlan()" class="w-full rounded-xl border border-omanIvory-300 px-3 py-2.5 bg-omanIvory-50 font-bold"></select>
+          </div>
+          <div>
+            <label class="block font-extrabold text-slate-700 mb-1">المادة الدراسية</label>
+            <select id="prepSubject" onchange="updatePrepPlan()" class="w-full rounded-xl border border-omanIvory-300 px-3 py-2.5 bg-omanIvory-50 font-bold"></select>
+          </div>
+          <div>
+            <label class="block font-extrabold text-slate-700 mb-1">عنوان الدرس / الموضوع</label>
+            <input id="prepTopic" type="text" value="مهارات القراءة والاستيعاب والتواصل اللغوي" oninput="updatePrepPlan()"
+              class="w-full rounded-xl border border-omanIvory-300 px-3 py-2.5 bg-omanIvory-50 font-bold" />
+          </div>
+        </div>
+
+        <div id="prepPlanOutput" class="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-5 space-y-3 text-sm"></div>
+
+        <div class="flex flex-wrap gap-2 no-print">
+          <button type="button" onclick="copyPrepPlan()" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold cursor-pointer">
+            نسخ التحضير
+          </button>
+          <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-omanEmerald-900 hover:bg-omanEmerald-800 text-white text-xs font-extrabold cursor-pointer">
+            طباعة التحضير
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. قسم المعلومات العلمية والأرشيف -->
+    <section id="sec-info" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-cyan-300 shadow-sm p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-omanIvory-200 pb-4">
+          <div>
+            <h2 class="text-xl font-black text-omanEmerald-950">المعلومات العلمية اليومية والأرشيف (250 معلومة)</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              عرض سريع بنظام الصفحات وحفظ المعلومات المختارة في الأرشيف المحلي.
+            </p>
+          </div>
+          <span class="badge-slot"></span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between text-xs">
+          <input id="infoSearchInput" type="text" placeholder="ابحث في المعلومات العلمية..." oninput="renderInfoPage(1)"
+            class="flex-1 rounded-xl border border-omanIvory-300 px-3.5 py-2.5 bg-omanIvory-50 font-bold" />
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="changeInfoPage(-1)" class="px-3 py-2 rounded-xl bg-cyan-700 text-white font-extrabold cursor-pointer">السابق</button>
+            <span id="infoPageIndicator" class="px-3 py-2 rounded-xl bg-cyan-50 text-cyan-900 font-extrabold border border-cyan-200">صفحة 1</span>
+            <button type="button" onclick="changeInfoPage(1)" class="px-3 py-2 rounded-xl bg-cyan-700 text-white font-extrabold cursor-pointer">التالي</button>
+          </div>
+        </div>
+
+        <div id="infoTableContainer" class="overflow-x-auto rounded-xl border border-cyan-200"></div>
+
+        <div class="rounded-2xl border border-omanIvory-200 bg-omanIvory-50 p-4 space-y-2">
+          <div class="text-xs font-black text-omanEmerald-950">الأرشيف المحفوظ (<span id="archiveCountLabel">0</span>)</div>
+          <div id="archiveListContainer" class="text-xs text-slate-700 space-y-1.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. قسم الاختبارات التفاعلية -->
+    <section id="sec-tests" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-rose-300 shadow-sm p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-omanIvory-200 pb-4">
+          <div>
+            <h2 class="text-xl font-black text-omanEmerald-950">الاختبارات التفاعلية</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              اختبار تفاعلي سريع مع تصحيح فوري للنتيجة.
+            </p>
+          </div>
+          <span class="badge-slot"></span>
+        </div>
+
+        <div id="quizContainer" class="space-y-4"></div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" onclick="gradeQuiz()" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold cursor-pointer">
+            تصحيح الاختبار
+          </button>
+          <div id="quizResultBox" class="text-sm font-black text-rose-800"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. قسم الفصول الافتراضية والسبورة التفاعلية -->
+    <section id="sec-virtual" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-violet-300 shadow-sm p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-omanIvory-200 pb-4">
+          <div>
+            <h2 class="text-xl font-black text-omanEmerald-950">الفصول الافتراضية والسبورة التفاعلية</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              سبورة شرح تفاعلية تدعم الرسم بالماوس واللمس والمسح.
+            </p>
+          </div>
+          <span class="badge-slot"></span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <label class="font-extrabold text-slate-700">لون القلم:</label>
+          <input id="wbColor" type="color" value="#0f294a" class="w-9 h-9 rounded-lg cursor-pointer" />
+          <button type="button" onclick="clearWhiteboard()" class="px-3.5 py-2 rounded-xl bg-violet-700 hover:bg-violet-800 text-white font-extrabold cursor-pointer">
+            مسح السبورة
+          </button>
+        </div>
+
+        <div class="rounded-2xl border-2 border-violet-300 bg-white overflow-hidden">
+          <canvas id="virtualBoardCanvas" class="w-full h-72 block touch-none"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. قسم بيانات أسرة الدمج السمعي (المعلمين ثم الطلبة) -->
+    <section id="sec-inclusion" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-fuchsia-300 shadow-sm p-6 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-omanIvory-200 pb-4">
+          <div>
+            <h2 class="text-xl font-black text-omanEmerald-950">بيانات أسرة الدمج السمعي</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              ينقسم القسم إلى جزأين داخل قسم واحد: أولًا بيانات المعلمين ثم بيانات الطلبة.
+            </p>
+          </div>
+          <span class="badge-slot"></span>
+        </div>
+
+        <!-- أولًا: بيانات المعلمين -->
+        <div class="rounded-2xl border border-fuchsia-200 bg-fuchsia-50/30 p-5 space-y-4">
+          <h3 class="text-base font-black text-fuchsia-900">أولًا: بيانات المعلمين</h3>
+          <form onsubmit="addTeacherInclusion(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <input id="tName" type="text" required placeholder="اسم المعلم بالكامل" class="rounded-xl border px-3 py-2 bg-white font-bold" />
+            <input id="tEmpId" type="text" required placeholder="الرقم الوظيفي" class="rounded-xl border px-3 py-2 bg-white font-bold" />
+            <input id="tPhone" type="text" required placeholder="رقم الهاتف" class="rounded-xl border px-3 py-2 bg-white font-bold" />
+            <input id="tSubject" type="text" required placeholder="المادة التي يدرسها" class="rounded-xl border px-3 py-2 bg-white font-bold" />
+            <input id="tMinEmail" type="email" placeholder="الإيميل الوزاري" class="rounded-xl border px-3 py-2 bg-white font-bold" />
+            <input id="tPerEmail" type="email" placeholder="الإيميل الشخصي" class="rounded-xl border px-3 py-2 bg-white font-bold" />
+            <input id="tPortalUser" type="text" placeholder="يوزر نيم البوابة التعليمية" class="rounded-xl border px-3 py-2 bg-white font-bold" />
+            <input id="tPortalPass" type="text" placeholder="باسورد البوابة التعليمية" class="rounded-xl border px-3 py-2 bg-white font-bold" />
+            <input id="tNoorUser" type="text" placeholder="يوزر نيم منصة نور" class="rounded-xl border px-3 py-2 bg-white font-bold" />
+            <input id="tNoorPass" type="text" placeholder="باسورد منصة نور" class="rounded-xl border px-3 py-2 bg-white font-bold" />
+            <button type="submit" class="sm:col-span-2 px-4 py-2 rounded-xl bg-fuchsia-700 hover:bg-fuchsia-800 text-white font-extrabold cursor-pointer">
+              إضافة سجل معلم
+            </button>
+          </form>
+          <div id="teachersInclusionList" class="space-y-2 text-xs"></div>
+        </div>
+
+        <!-- ثانيًا: بيانات الطلبة -->
+        <div class="rounded-2xl border border-fuchsia-200 bg-fuchsia-50/30 p-5 space-y-4">
+          <h3 class="text-base font-black text-fuchsia-900">ثانيًا: بيانات الطلبة</h3>
+          <form onsubmit="addStudentInclusion(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <input id="sName" type="text" required placeholder="اسم الطالب بالكامل" class="rounded-xl border px-3 py-2 bg-white font-bold" />
+            <input id="sGrade" type="text" required placeholder="الصف الدراسي" class="rounded-xl border px-3 py-2 bg-white font-bold" />
+            <input id="sMinEmail" type="email" placeholder="الإيميل الوزاري للطالب" class="rounded-xl border px-3 py-2 bg-white font-bold" />
+            <input id="sNotes" type="text" placeholder="بيانات إضافية / احتياجات سمعية" class="rounded-xl border px-3 py-2 bg-white font-bold" />
+            <input id="sNoorUser" type="text" required placeholder="يوزر نيم منصة نور" class="rounded-xl border px-3 py-2 bg-white font-bold" />
+            <input id="sNoorPass" type="text" required placeholder="باسورد منصة نور" class="rounded-xl border px-3 py-2 bg-white font-bold" />
+            <button type="submit" class="sm:col-span-2 px-4 py-2 rounded-xl bg-omanEmerald-800 hover:bg-omanEmerald-900 text-white font-extrabold cursor-pointer">
+              إضافة سجل طالب
+            </button>
+          </form>
+          <div id="studentsInclusionList" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. قسم المشاركة و QR (الروابط الصالحة فقط) -->
+    <section id="sec-share" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-orange-300 shadow-sm p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-omanIvory-200 pb-4">
+          <div>
+            <h2 class="text-xl font-black text-omanEmerald-950">المشاركة ورموز QR</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              يتم إظهار الروابط الصالحة فقط مع إمكانية اختيار نمط الوصول (مشاهد أو متفاعل).
+            </p>
+          </div>
+          <span class="badge-slot"></span>
+        </div>
+
+        <div id="shareSectionStatus" class="rounded-2xl border border-orange-200 bg-orange-50/50 p-4 text-xs space-y-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- تذييل المنصة -->
+  <footer class="bg-[#0B1F3A] text-blue-100 border-t-4 border-omanGold-500 py-5 mt-auto no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div class="flex items-center gap-3">
+        <span class="badge-slot"></span>
+        <div>
+          <div class="font-black text-white">أ. محمد طلعت أحمد</div>
+          <div dir="ltr" class="text-omanGold-300 font-bold">Mr. / Mohamed Talaat Ahmed</div>
+        </div>
+      </div>
+      <div class="text-center sm:text-left">
+        منصة المناهج العمانية المتكاملة • سلطنة عُمان
+      </div>
+    </div>
+  </footer>
+
+  <!-- نافذة المشاركة السريعة -->
+  <div id="quickShareModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl border border-omanGold-400 shadow-2xl max-w-lg w-full p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-omanIvory-200 pb-3">
+        <div class="flex items-center gap-2.5">
+          <span class="badge-slot"></span>
+          <h3 id="quickShareTitle" class="text-base font-black text-omanEmerald-950">مشاركة</h3>
+        </div>
+        <button type="button" onclick="closeQuickShareModal()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold cursor-pointer">
+          إغلاق
+        </button>
+      </div>
+      <div id="quickShareBody" class="text-xs"></div>
+    </div>
+  </div>
+
+  <!-- تنبيه عائم -->
+  <div id="toastBanner" class="hidden fixed bottom-5 left-5 z-50 px-4 py-2.5 rounded-xl bg-omanEmerald-950 text-white border border-omanGold-400 shadow-xl text-xs font-extrabold no-print"></div>
+
+  <script>
+    const DEFAULT_BADGE_SRC = 'WhatsApp Image 2026-05-12 at 9.14.59 AM (1).jpeg';
+
+    const STORAGE_KEYS = {
+      ARCHIVE_FACTS: 'oman_platform_archive_facts_v1',
+      TEACHERS_INCLUSION: 'oman_platform_teachers_inclusion_v1',
+      STUDENTS_INCLUSION: 'oman_platform_students_inclusion_v1',
+      CUSTOM_BADGE_SRC: 'oman_platform_custom_badge_src_v1',
+      OWNER_UNLOCKED: 'oman_platform_owner_unlocked_v1',
+    };
+
+    const GRADES = [
+      'الصف الأول', 'الصف الثاني', 'الصف الثالث', 'الصف الرابع',
+      'الصف الخامس', 'الصف السادس', 'الصف السابع', 'الصف الثامن',
+      'الصف التاسع', 'الصف العاشر', 'الصف الحادي عشر', 'الصف الثاني عشر'
+    ];
+
+    const SUBJECTS = [
+      'اللغة العربية', 'اللغة الإنجليزية', 'الرياضيات', 'العلوم',
+      'الدراسات الاجتماعية', 'التربية الإسلامية', 'تقنية المعلومات'
+    ];
+
+    const SECTION_THEMES = {
+      books: {
+        idleBtn: 'bg-omanGold-500/20 text-omanGold-100 border border-omanGold-400/50 hover:bg-omanGold-500/35',
+        activeBtn: 'bg-omanGold-500 text-omanEmerald-950 border-2 border-white shadow-lg ring-2 ring-omanGold-300',
+      },
+      prep: {
+        idleBtn: 'bg-emerald-500/25 text-emerald-100 border border-emerald-300/50 hover:bg-emerald-500/40',
+        activeBtn: 'bg-emerald-600 text-white border-2 border-emerald-200 shadow-lg ring-2 ring-emerald-300',
+      },
+      info: {
+        idleBtn: 'bg-cyan-500/25 text-cyan-100 border border-cyan-300/50 hover:bg-cyan-500/40',
+        activeBtn: 'bg-cyan-600 text-white border-2 border-cyan-200 shadow-lg ring-2 ring-cyan-300',
+      },
+      tests: {
+        idleBtn: 'bg-rose-500/25 text-rose-100 border border-rose-300/50 hover:bg-rose-500/40',
+        activeBtn: 'bg-rose-600 text-white border-2 border-rose-200 shadow-lg ring-2 ring-rose-300',
+      },
+      virtual: {
+        idleBtn: 'bg-violet-500/25 text-violet-100 border border-violet-300/50 hover:bg-violet-500/40',
+        activeBtn: 'bg-violet-600 text-white border-2 border-violet-200 shadow-lg ring-2 ring-violet-300',
+      },
+      inclusion: {
+        idleBtn: 'bg-fuchsia-500/25 text-fuchsia-100 border border-fuchsia-300/50 hover:bg-fuchsia-500/40',
+        activeBtn: 'bg-fuchsia-600 text-white border-2 border-fuchsia-200 shadow-lg ring-2 ring-fuchsia-300',
+      },
+      share: {
+        idleBtn: 'bg-orange-500/25 text-orange-100 border border-orange-300/50 hover:bg-orange-500/40',
+        activeBtn: 'bg-orange-600 text-white border-2 border-orange-200 shadow-lg ring-2 ring-orange-300',
+      },
+    };
+
+    const DAILY_FACTS = Array.from({ length: 250 }, (_, idx) => {
+      const n = idx + 1;
+      const fields = ['علوم وتقنية', 'جغرافيا وتاريخ عُمان', 'لغة وأدب', 'رياضيات ومنطق'];
+      const field = fields[idx % fields.length];
+      return {
+        id: n,
+        field,
+        fact: `معلومة علمية رقم (${n}) في مجال ${field}: ربط المفاهيم الدراسية بالتطبيق العملي يعزز الفهم والاستيعاب لدى الطلبة.`
+      };
+    });
+
+    const QUIZ_ITEMS = [
+      {
+        q: 'كم تبلغ المدة الزمنية المعتمدة لحصة التحضير في النموذج المعتمد؟',
+        options: ['25 دقيقة', '35 دقيقة', '45 دقيقة'],
+        correct: 1
+      },
+      {
+        q: 'ما الرابط الرسمي المعتمد للكتب المدرسية؟',
+        options: ['https://ict.moe.gov.om/book/', 'https://example.org/test', 'http://localhost/book'],
+        correct: 0
+      },
+      {
+        q: 'أي من التالي يُعد أداة مساعدة فعالة للطلبة في الدمج السمعي؟',
+        options: ['الوسائل البصرية والترجمة النصية الواضحة', 'الاعتماد على الصوت فقط', 'إخفاء العناوين'],
+        correct: 0
+      }
+    ];
+
+    const state = {
+      activeSection: 'books',
+      initialized: {},
+      infoPage: 1,
+      infoPerPage: 20,
+    };
+
+    function loadStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (_) {
+        return fallback;
+      }
+    }
+
+    function saveStorage(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (_) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function copyPlainText(txt, okMsg = 'تم النسخ') {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => showToast(okMsg)).catch(() => fallbackCopy(txt, okMsg));
+        } else {
+          fallbackCopy(txt, okMsg);
+        }
+      } catch (_) {
+        fallbackCopy(txt, okMsg);
+      }
+    }
+
+    function fallbackCopy(txt, okMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(ta);
+      showToast(okMsg);
+    }
+
+    function applyBadgeSourceToAll() {
+      const params = new URLSearchParams(window.location.search || '');
+      const sharedBadge = params.get('badge');
+      const saved = loadStorage(STORAGE_KEYS.CUSTOM_BADGE_SRC, '');
+      const activeSrc = (sharedBadge && /^https?:\/\//i.test(sharedBadge))
+        ? sharedBadge
+        : (saved && typeof saved === 'string' ? saved : DEFAULT_BADGE_SRC);
+
+      document.querySelectorAll('.official-badge-img').forEach(img => {
+        const svgFallback = img.nextElementSibling;
+        if (svgFallback) svgFallback.style.display = 'none';
+        img.style.display = 'inline-block';
+        img.onerror = function () {
+          this.style.display = 'none';
+          if (this.nextElementSibling) {
+            this.nextElementSibling.style.display = 'inline-block';
+          }
+        };
+        img.src = activeSrc;
+      });
+    }
+
+    function isOwnerMode() {
+      const isLocalFile = window.location.protocol === 'file:' || !window.location.hostname;
+      return isLocalFile || Boolean(loadStorage(STORAGE_KEYS.OWNER_UNLOCKED, false));
+    }
+
+    function openOwnerBadgeEditor(e) {
+      if (e) e.stopPropagation();
+      if (!isOwnerMode()) {
+        const keyInput = prompt('تحرير صورة البادج مخصص للمالك (أ. محمد طلعت أحمد) فقط. أدخل رمز المالك للمتابعة:');
+        if (keyInput && keyInput.trim().length >= 4) {
+          saveStorage(STORAGE_KEYS.OWNER_UNLOCKED, true);
+          showToast('تم تفعيل صلاحية المالك لتغيير صورة البادج');
+        } else {
+          showToast('تغيير صورة البادج مقتصر على المالك فقط');
+          return;
+        }
+      }
+      const inp = document.getElementById('ownerBadgeFileInput');
+      if (inp) inp.click();
+    }
+
+    function attachCustomBadgeImage(e) {
+      if (!isOwnerMode()) {
+        showToast('التحكم في صورة البادج متاح للمالك فقط');
+        e.target.value = '';
+        return;
+      }
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const dataUrl = String(ev.target?.result || '');
+        if (!dataUrl.startsWith('data:image/')) {
+          showToast('يرجى اختيار ملف صورة صالح');
+          return;
+        }
+        saveStorage(STORAGE_KEYS.CUSTOM_BADGE_SRC, dataUrl);
+        applyBadgeSourceToAll();
+        showToast('تم حفظ صورة البادج الجديدة للمالك وتطبيقها في المنصة');
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    }
+
+    function hydrateBadges(root = document) {
+      const tpl = document.getElementById('officialBadgeTemplate');
+      if (!tpl || !root) return;
+      root.querySelectorAll('.badge-slot').forEach(slot => {
+        if (!slot.dataset.hydrated) {
+          slot.appendChild(tpl.content.cloneNode(true));
+          slot.dataset.hydrated = '1';
+        }
+      });
+      applyBadgeSourceToAll();
+    }
+
+    function switchSection(secKey) {
+      state.activeSection = secKey;
+      const sections = ['books', 'prep', 'info', 'tests', 'virtual', 'inclusion', 'share'];
+      sections.forEach(key => {
+        const secEl = document.getElementById(`sec-${key}`);
+        const navEl = document.getElementById(`nav-${key}`);
+        const t = SECTION_THEMES[key] || SECTION_THEMES.books;
+        if (secEl) secEl.classList.toggle('hidden', key !== secKey);
+        if (navEl) {
+          navEl.className = `px-3 py-2.5 rounded-xl font-extrabold cursor-pointer transition ${key === secKey ? t.activeBtn : t.idleBtn}`;
+        }
+      });
+      ensureSectionInitialized(secKey);
+      const activeSecEl = document.getElementById(`sec-${secKey}`);
+      if (activeSecEl) hydrateBadges(activeSecEl);
+      if (secKey === 'virtual') resizeWhiteboard();
+    }
+
+    function ensureSectionInitialized(secKey) {
+      if (state.initialized[secKey]) return;
+      state.initialized[secKey] = true;
+
+      if (secKey === 'prep') {
+        const gSel = document.getElementById('prepGrade');
+        const sSel = document.getElementById('prepSubject');
+        gSel.innerHTML = GRADES.map(g => `<option value="${g}">${g}</option>`).join('');
+        sSel.innerHTML = SUBJECTS.map(s => `<option value="${s}">${s}</option>`).join('');
+        updatePrepPlan();
+      } else if (secKey === 'info') {
+        renderInfoPage(1);
+        renderArchive();
+      } else if (secKey === 'tests') {
+        renderQuiz();
+      } else if (secKey === 'virtual') {
+        initWhiteboard();
+      } else if (secKey === 'inclusion') {
+        renderInclusionLists();
+      } else if (secKey === 'share') {
+        renderShareSection();
+      }
+    }
+
+    function updatePrepPlan() {
+      const grade = document.getElementById('prepGrade')?.value || '';
+      const subject = document.getElementById('prepSubject')?.value || '';
+      const topic = document.getElementById('prepTopic')?.value || '';
+      document.getElementById('prepPlanOutput').innerHTML = `
+        <div class="font-black text-emerald-950">${subject} — ${grade} | الموضوع: ${topic}</div>
+        <ul class="list-disc pr-5 space-y-1 text-xs text-slate-800">
+          <li><strong>التمهيد والتهيئة (5 دقائق):</strong> طرح سؤال محفز وربط الدرس بالخبرات السابقة.</li>
+          <li><strong>العرض والشرح التفاعلي (18 دقيقة):</strong> توضيح المفاهيم الأساسية مع أمثلة تطبيقية وأنشطة صفية.</li>
+          <li><strong>التقويم التكويني (8 دقائق):</strong> التحقق من فهم الطلبة عبر أسئلة متدرجة.</li>
+          <li><strong>الغلق الختامي والواجب (4 دقائق):</strong> تلخيص أبرز النقاط وتحديد مهمة قصيرة.</li>
+        </ul>
+      `;
+    }
+
+    function copyPrepPlan() {
+      const txt = document.getElementById('prepPlanOutput')?.innerText || '';
+      copyPlainText(txt, 'تم نسخ خطة التحضير');
+    }
+
+    function renderInfoPage(page) {
+      state.infoPage = Math.max(1, page);
+      const q = (document.getElementById('infoSearchInput')?.value || '').trim().toLowerCase();
+      const filtered = DAILY_FACTS.filter(item => !q || item.fact.toLowerCase().includes(q) || item.field.toLowerCase().includes(q));
+      const totalPages = Math.max(1, Math.ceil(filtered.length / state.infoPerPage));
+      if (state.infoPage > totalPages) state.infoPage = totalPages;
+
+      const start = (state.infoPage - 1) * state.infoPerPage;
+      const rows = filtered.slice(start, start + state.infoPerPage);
+
+      document.getElementById('infoPageIndicator').textContent = `صفحة ${state.infoPage} من ${totalPages}`;
+      document.getElementById('infoTableContainer').innerHTML = `
+        <table class="w-full text-right text-xs">
+          <thead class="bg-cyan-50 text-cyan-950 font-extrabold border-b border-cyan-200">
+            <tr>
+              <th class="p-3">#</th>
+              <th class="p-3">المجال</th>
+              <th class="p-3">المعلومة</th>
+              <th class="p-3">أرشيف</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            ${rows.map(r => `
+              <tr class="hover:bg-slate-50">
+                <td class="p-3 font-bold">${r.id}</td>
+                <td class="p-3 text-cyan-800 font-bold">${r.field}</td>
+                <td class="p-3">${r.fact}</td>
+                <td class="p-3">
+                  <button type="button" onclick="saveFactToArchive(${r.id})" class="px-2.5 py-1 rounded-lg bg-cyan-700 text-white font-bold cursor-pointer">حفظ</button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function changeInfoPage(delta) {
+      renderInfoPage(state.infoPage + delta);
+    }
+
+    function saveFactToArchive(id) {
+      const factObj = DAILY_FACTS.find(x => x.id === id);
+      if (!factObj) return;
+      const arch = loadStorage(STORAGE_KEYS.ARCHIVE_FACTS, []);
+      if (!arch.some(x => x.id === id)) {
+        arch.unshift(factObj);
+        saveStorage(STORAGE_KEYS.ARCHIVE_FACTS, arch);
+      }
+      renderArchive();
+      showToast('تم حفظ المعلومة في الأرشيف');
+    }
+
+    function renderArchive() {
+      const arch = loadStorage(STORAGE_KEYS.ARCHIVE_FACTS, []);
+      document.getElementById('archiveCountLabel').textContent = arch.length;
+      document.getElementById('archiveListContainer').innerHTML = arch.length
+        ? arch.slice(0, 10).map(a => `<div class="p-2 rounded-lg bg-white border">• [${a.field}] ${a.fact}</div>`).join('')
+        : '<div class="text-slate-500">لا توجد معلومات محفوظة في الأرشيف بعد.</div>';
+    }
+
+    function renderQuiz() {
+      document.getElementById('quizContainer').innerHTML = QUIZ_ITEMS.map((item, idx) => `
+        <div class="p-4 rounded-xl border border-rose-200 bg-rose-50/30 space-y-2 text-xs">
+          <div class="font-black text-slate-900">${idx + 1}. ${item.q}</div>
+          <div class="space-y-1.5">
+            ${item.options.map((opt, oIdx) => `
+              <label class="flex items-center gap-2 cursor-pointer font-bold">
+                <input type="radio" name="q_${idx}" value="${oIdx}" />
+                <span>${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function gradeQuiz() {
+      let score = 0;
+      QUIZ_ITEMS.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="q_${idx}"]:checked`);
+        if (chosen && Number(chosen.value) === item.correct) score++;
+      });
+      document.getElementById('quizResultBox').textContent = `النتيجة: ${score} من ${QUIZ_ITEMS.length}`;
+    }
+
+    let wbCtx = null;
+    let wbDrawing = false;
+
+    function initWhiteboard() {
+      const canvas = document.getElementById('virtualBoardCanvas');
+      if (!canvas) return;
+      wbCtx = canvas.getContext('2d');
+      resizeWhiteboard();
+
+      const getPos = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+      };
+
+      const start = (e) => {
+        wbDrawing = true;
+        const pos = getPos(e);
+        wbCtx.beginPath();
+        wbCtx.moveTo(pos.x, pos.y);
+      };
+
+      const move = (e) => {
+        if (!wbDrawing) return;
+        e.preventDefault();
+        const pos = getPos(e);
+        wbCtx.strokeStyle = document.getElementById('wbColor')?.value || '#0f294a';
+        wbCtx.lineWidth = 3;
+        wbCtx.lineCap = 'round';
+        wbCtx.lineTo(pos.x, pos.y);
+        wbCtx.stroke();
+      };
+
+      const stop = () => {
+        wbDrawing = false;
+      };
+
+      canvas.addEventListener('mousedown', start);
+      canvas.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', stop);
+      canvas.addEventListener('touchstart', start, { passive: false });
+      canvas.addEventListener('touchmove', move, { passive: false });
+      window.addEventListener('touchend', stop);
+    }
+
+    function resizeWhiteboard() {
+      const canvas = document.getElementById('virtualBoardCanvas');
+      if (!canvas || !wbCtx) return;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        canvas.width = rect.width;
+        canvas.height = rect.height;
+      }
+    }
+
+    function clearWhiteboard() {
+      const canvas = document.getElementById('virtualBoardCanvas');
+      if (!canvas || !wbCtx) return;
+      wbCtx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function addTeacherInclusion(e) {
+      e.preventDefault();
+      const list = loadStorage(STORAGE_KEYS.TEACHERS_INCLUSION, []);
+      list.unshift({
+        name: document.getElementById('tName').value.trim(),
+        empId: document.getElementById('tEmpId').value.trim(),
+        phone: document.getElementById('tPhone').value.trim(),
+        subject: document.getElementById('tSubject').value.trim(),
+        minEmail: document.getElementById('tMinEmail').value.trim(),
+        perEmail: document.getElementById('tPerEmail').value.trim(),
+        portalUser: document.getElementById('tPortalUser').value.trim(),
+        noorUser: document.getElementById('tNoorUser').value.trim(),
+      });
+      saveStorage(STORAGE_KEYS.TEACHERS_INCLUSION, list);
+      e.target.reset();
+      renderInclusionLists();
+      showToast('تم حفظ بيانات المعلم');
+    }
+
+    function addStudentInclusion(e) {
+      e.preventDefault();
+      const list = loadStorage(STORAGE_KEYS.STUDENTS_INCLUSION, []);
+      list.unshift({
+        name: document.getElementById('sName').value.trim(),
+        grade: document.getElementById('sGrade').value.trim(),
+        minEmail: document.getElementById('sMinEmail').value.trim(),
+        noorUser: document.getElementById('sNoorUser').value.trim(),
+        notes: document.getElementById('sNotes').value.trim(),
+      });
+      saveStorage(STORAGE_KEYS.STUDENTS_INCLUSION, list);
+      e.target.reset();
+      renderInclusionLists();
+      showToast('تم حفظ بيانات الطالب');
+    }
+
+    function renderInclusionLists() {
+      const teachers = loadStorage(STORAGE_KEYS.TEACHERS_INCLUSION, []);
+      const students = loadStorage(STORAGE_KEYS.STUDENTS_INCLUSION, []);
+
+      document.getElementById('teachersInclusionList').innerHTML = teachers.length
+        ? teachers.map(t => `<div class="p-3 rounded-xl bg-white border"><strong>${t.name}</strong> (${t.subject}) — وظيفي: ${t.empId} — هاتف: ${t.phone}</div>`).join('')
+        : '<div class="text-slate-500">لم تُضاف بيانات معلمين بعد.</div>';
+
+      document.getElementById('studentsInclusionList').innerHTML = students.length
+        ? students.map(s => `<div class="p-3 rounded-xl bg-white border"><strong>${s.name}</strong> — الصف: ${s.grade} — نور: ${s.noorUser}</div>`).join('')
+        : '<div class="text-slate-500">لم تُضاف بيانات طلبة بعد.</div>';
+    }
+
+    function resolveValidShareUrl() {
+      const href = window.location.href || '';
+      if (/^https?:\/\//i.test(href)) {
+        return href.split('#')[0];
+      }
+      return '';
+    }
+
+    function renderShareSection() {
+      const validUrl = resolveValidShareUrl();
+      const box = document.getElementById('shareSectionStatus');
+      if (!validUrl) {
+        box.innerHTML = `
+          <div class="font-black text-rose-700">
+            الرابط الحالي مفتوح محليًا ولا يمثل رابط ويب صالحًا للمشاركة العامة، لذلك لا يتم عرض رابط غير صالح.
+          </div>
+          <p class="text-slate-700">
+            عند رفع الصفحة على رابط استضافة فعلي يبدأ بـ <code dir="ltr">https://</code> ستظهر هنا تلقائيًا روابط المشاركة (مشاهد / متفاعل).
+          </p>
+        `;
+        return;
+      }
+
+      const sep = validUrl.includes('?') ? '&' : '?';
+      const viewerLink = `${validUrl}${sep}access=viewer`;
+      const interactiveLink = `${validUrl}${sep}access=interactive`;
+
+      box.innerHTML = `
+        <div class="space-y-3">
+          <div>
+            <div class="font-black text-slate-900 mb-1">رابط المشاركة كمشاهد:</div>
+            <div class="flex gap-2">
+              <input type="text" readonly value="${viewerLink}" class="flex-1 rounded-lg border px-3 py-2 bg-white" dir="ltr" />
+              <button type="button" onclick="copyPlainText('${viewerLink}', 'تم نسخ رابط المشاهد')" class="px-3 py-2 rounded-lg bg-orange-600 text-white font-extrabold cursor-pointer">نسخ</button>
+            </div>
+          </div>
+          <div>
+            <div class="font-black text-slate-900 mb-1">رابط المشاركة كمتفاعل:</div>
+            <div class="flex gap-2">
+              <input type="text" readonly value="${interactiveLink}" class="flex-1 rounded-lg border px-3 py-2 bg-white" dir="ltr" />
+              <button type="button" onclick="copyPlainText('${interactiveLink}', 'تم نسخ رابط المتفاعل')" class="px-3 py-2 rounded-lg bg-omanEmerald-800 text-white font-extrabold cursor-pointer">نسخ</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openShareSignMenuModal(scopeKey, titleText) {
+      const validUrl = resolveValidShareUrl();
+      const modal = document.getElementById('quickShareModal');
+      document.getElementById('quickShareTitle').textContent = `مشاركة: ${titleText}`;
+
+      if (!validUrl) {
+        document.getElementById('quickShareBody').innerHTML = `
+          <div class="space-y-3">
+            <div class="text-rose-700 font-extrabold">
+              لا يوجد رابط استضافة فعلي صالح حاليًا لأن الصفحة مفتوحة محليًا، لذلك لا يتم إنشاء رابط غير صالح.
+            </div>
+            <button type="button" onclick="closeQuickShareModal(); switchSection('share');"
+              class="px-4 py-2 rounded-xl bg-omanEmerald-800 text-white text-xs font-extrabold cursor-pointer">
+              الانتقال إلى قسم المشاركة و QR
+            </button>
+          </div>
+        `;
+        modal.classList.remove('hidden');
+        hydrateBadges(modal);
+        return;
+      }
+
+      const sep = validUrl.includes('?') ? '&' : '?';
+      const viewerLink = `${validUrl}${sep}section=${encodeURIComponent(scopeKey)}&access=viewer`;
+      const interactiveLink = `${validUrl}${sep}section=${encodeURIComponent(scopeKey)}&access=interactive`;
+      const waViewer = `https://wa.me/?text=${encodeURIComponent(`${titleText} (مشاهد): ${viewerLink}`)}`;
+      const waInteractive = `https://wa.me/?text=${encodeURIComponent(`${titleText} (متفاعل): ${interactiveLink}`)}`;
+      const mailHref = `mailto:?subject=${encodeURIComponent(titleText)}&body=${encodeURIComponent(`رابط المشاهدة: ${viewerLink}\nرابط التفاعل: ${interactiveLink}`)}`;
+
+      document.getElementById('quickShareBody').innerHTML = `
+        <div class="space-y-3">
+          <div class="p-3 rounded-xl bg-omanIvory-50 border border-omanIvory-200 space-y-1.5">
+            <div class="font-black text-omanEmerald-950">1. رابط المشاركة كمشاهد (للاطلاع فقط):</div>
+            <div class="flex gap-2">
+              <input type="text" readonly value="${viewerLink}" class="flex-1 rounded-lg border px-2.5 py-1.5 bg-white" dir="ltr" />
+              <button type="button" onclick="copyPlainText('${viewerLink}', 'تم نسخ رابط المشاهد')" class="px-3 py-1.5 rounded-lg bg-omanEmerald-800 text-white font-extrabold cursor-pointer">نسخ</button>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-omanGold-50 border border-omanGold-300 space-y-1.5">
+            <div class="font-black text-omanEmerald-950">2. رابط المشاركة كمتفاعل (للاختبارات والأنشطة):</div>
+            <div class="flex gap-2">
+              <input type="text" readonly value="${interactiveLink}" class="flex-1 rounded-lg border px-2.5 py-1.5 bg-white" dir="ltr" />
+              <button type="button" onclick="copyPlainText('${interactiveLink}', 'تم نسخ رابط المتفاعل')" class="px-3 py-1.5 rounded-lg bg-omanGold-500 text-omanEmerald-950 font-extrabold cursor-pointer">نسخ</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+            <a href="${waViewer}" target="_blank" rel="noopener noreferrer" class="text-center px-3 py-2 rounded-xl bg-emerald-600 text-white font-extrabold">واتساب (مشاهد) ↗</a>
+            <a href="${waInteractive}" target="_blank" rel="noopener noreferrer" class="text-center px-3 py-2 rounded-xl bg-teal-700 text-white font-extrabold">واتساب (متفاعل) ↗</a>
+            <a href="${mailHref}" class="text-center px-3 py-2 rounded-xl bg-blue-700 text-white font-extrabold">البريد الإلكتروني ↗</a>
+          </div>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+      hydrateBadges(modal);
+    }
+
+    function closeQuickShareModal() {
+      document.getElementById('quickShareModal').classList.add('hidden');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      hydrateBadges(document.querySelector('header'));
+      hydrateBadges(document.querySelector('footer'));
+      switchSection('books');
+    });
+  </script>
+</body>
+</html>
